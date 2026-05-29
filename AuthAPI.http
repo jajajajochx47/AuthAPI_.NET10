@@ -1,0 +1,28 @@
+@AuthAPI_HostAddress = http://localhost:5213
+
+POST {{AuthAPI_HostAddress}}/api/authenticate/register
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "email": "demo@example.com",
+  "password": "Pass@word123"
+}
+
+###
+
+POST {{AuthAPI_HostAddress}}/api/authenticate/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "Pass@word123"
+}
+
+###
+
+GET {{AuthAPI_HostAddress}}/api/authenticate/me
+Authorization: Bearer {{access_token}}
+Accept: application/json
+
+###
